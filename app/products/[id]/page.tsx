@@ -5,12 +5,14 @@ import { formatCurrency } from '@/utils/format';
 import FavoriteToggleButton from '@/components/products/FavoriteToggleButton';
 import AddToCart from '@/components/single-product/AddToCart';
 import ProductRating from '@/components/single-product/ProductRating';
+import { auth } from '@clerk/nextjs/server'
 
 interface PageProps {
   params: Promise<{ id: string }>; // In Next.js 15+, params is a Promise
 }
 
 async function SingleProductPage({ params }: PageProps) {
+  await auth.protect()
   const { id } = await params;
   console.log('params:', id);
   const product = await fetchSingleProduct(id);

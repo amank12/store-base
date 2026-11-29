@@ -18,6 +18,7 @@ export default function RootLayout({
   return (
   <html lang='en' suppressHydrationWarning className={cn("font-sans", geist.variable)}>
     <body className={inter.className}>
+
       <Providers>
         <Navbar />
         <Container className='py-20'>{children}</Container>
